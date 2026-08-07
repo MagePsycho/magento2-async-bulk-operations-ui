@@ -1,0 +1,17 @@
+#
+# Static analysis config for MagePsycho_AsyncOperationsUi.
+#
+# Run from the Magento root:
+#   vendor/bin/phpstan analyse -c app/code/MagePsycho/AsyncOperationsUi/phpstan.neon --memory-limit=1G
+#
+parameters:
+    level: 8
+    paths:
+        - .
+    # dev/ holds a standalone CLI helper, not module code: it bootstraps Magento itself and uses
+    # generated factories that only exist after di:compile.
+    excludePaths:
+        - dev/*
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+    treatPhpDocTypesAsCertain: false

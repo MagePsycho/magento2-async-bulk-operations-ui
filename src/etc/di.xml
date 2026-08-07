@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * This file is part of the MagePsycho_AsyncOperationsUi package.
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this package
+ * to newer versions in the future.
+ *
+ * @author   Raj KB <rajkb@magepsycho.com>
+ * @license  Open Software License (OSL 3.0)
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        Global on purpose. Magento_AsynchronousOperations registers its own grid collections on this
+        same argument in its global etc/di.xml; an area-scoped array argument replaces that array
+        instead of merging with it, which would unregister bulk_listing_data_source and break the
+        core Bulk Actions page.
+    -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="magepsycho_asyncoperationsui_bulk_listing_data_source" xsi:type="string">MagePsycho\AsyncOperationsUi\Model\ResourceModel\Bulk\SearchResult</item>
+                <item name="magepsycho_asyncoperationsui_operation_listing_data_source" xsi:type="string">MagePsycho\AsyncOperationsUi\Model\ResourceModel\Operation\SearchResult</item>
+                <item name="magepsycho_asyncoperationsui_bulk_operation_listing_data_source" xsi:type="string">MagePsycho\AsyncOperationsUi\Model\ResourceModel\Operation\BulkSearchResult</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!--
+        Retry has to publish through MassPublisher, which encodes the message against the system
+        topic (async.operations.all). The global preference for BulkPublisherInterface is the
+        generic Bulk\PublisherPool, which re-encodes against the operation's own topic and throws
+        "Data item corresponding to ... must be specified" for every async.* API operation - the
+        reason core's own Bulk/Retry controller cannot retry them. Magento_AsynchronousOperations
+        already declares a virtual type wired to the right publisher and uses it for scheduling;
+        this points the retry service at the same one.
+    -->
+    <type name="MagePsycho\AsyncOperationsUi\Model\BulkRetry">
+        <arguments>
+            <argument name="bulkManagement" xsi:type="object">Magento\AsynchronousOperations\Model\VirtualType\BulkManagement</argument>
+        </arguments>
+    </type>
+</config>

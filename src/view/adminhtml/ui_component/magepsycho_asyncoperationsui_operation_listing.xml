@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * This file is part of the MagePsycho_AsyncOperationsUi package.
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this package
+ * to newer versions in the future.
+ *
+ * @author   Raj KB <rajkb@magepsycho.com>
+ * @license  Open Software License (OSL 3.0)
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">magepsycho_asyncoperationsui_operation_listing.magepsycho_asyncoperationsui_operation_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back">
+                <url path="magepsycho_asyncoperationsui/bulk/index"/>
+                <class>secondary</class>
+                <label translate="true">Back to Bulk Operations</label>
+            </button>
+        </buttons>
+        <spinner>magepsycho_asyncoperationsui_operation_columns</spinner>
+        <deps>
+            <dep>magepsycho_asyncoperationsui_operation_listing.magepsycho_asyncoperationsui_operation_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="magepsycho_asyncoperationsui_operation_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>MagePsycho_AsyncOperationsUi::bulk</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider" name="magepsycho_asyncoperationsui_operation_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <exportButton name="export_button"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="magepsycho_asyncoperationsui_operation_columns">
+        <column name="id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <dataType>number</dataType>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="bulk_uuid" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Bulk UUID</label>
+            </settings>
+        </column>
+        <column name="bulk_description" sortOrder="30">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Bulk Description</label>
+            </settings>
+        </column>
+        <column name="topic_name" component="Magento_Ui/js/grid/columns/select" sortOrder="40">
+            <settings>
+                <filter>select</filter>
+                <options class="MagePsycho\AsyncOperationsUi\Model\Source\Topic"/>
+                <dataType>select</dataType>
+                <label translate="true">Topic</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select" sortOrder="50">
+            <settings>
+                <filter>select</filter>
+                <options class="MagePsycho\AsyncOperationsUi\Model\Source\OperationStatus"/>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="error_code" sortOrder="60">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Error Code</label>
+            </settings>
+        </column>
+        <column name="result_message" sortOrder="70">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Result Message</label>
+            </settings>
+        </column>
+        <column name="started_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date" sortOrder="80">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Started At</label>
+            </settings>
+        </column>
+        <column name="payload"
+                class="MagePsycho\AsyncOperationsUi\Ui\Component\Listing\Column\Payload"
+                component="MagePsycho_AsyncOperationsUi/js/grid/columns/payload"
+                sortOrder="85">
+            <settings>
+                <filter>false</filter>
+                <sortable>false</sortable>
+                <label translate="true">Payload</label>
+            </settings>
+        </column>
+        <column name="bulk_start_time" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date" sortOrder="90">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Bulk Started</label>
+                <visible>false</visible>
+            </settings>
+        </column>
+    </columns>
+</listing>

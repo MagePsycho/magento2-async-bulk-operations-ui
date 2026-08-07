@@ -1,0 +1,82 @@
+<?php
+/**
+ * This file is part of the MagePsycho_AsyncOperationsUi package.
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this package
+ * to newer versions in the future.
+ *
+ * @author   Raj KB <rajkb@magepsycho.com>
+ * @license  Open Software License (OSL 3.0)
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+/**
+ * @var \MagePsycho\AsyncOperationsUi\Block\Adminhtml\Dashboard $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$tiles = $block->getKpiTiles();
+?>
+<div class="mp-asyncops-dashboard"
+     data-mage-init='<?= /* @noEscape */ json_encode([
+         'MagePsycho_AsyncOperationsUi/js/dashboard' => [
+             'dataUrl' => $block->getChartDataUrl(),
+             'period'  => $block->getDefaultPeriod(),
+         ],
+     ]) ?>'
+     data-payload="<?= $escaper->escapeHtmlAttr($block->getDashboardDataJson()) ?>">
+
+    <?php if (!$tiles) : ?>
+        <div class="message message-notice">
+            <?= $escaper->escapeHtml(__('Bulk operation statistics are not available right now.')) ?>
+        </div>
+    <?php else : ?>
+        <div class="mp-asyncops-kpis">
+            <?php foreach ($tiles as $tile) : ?>
+                <div class="mp-asyncops-kpi <?= $escaper->escapeHtmlAttr('mp-asyncops-kpi--' . $tile['modifier']) ?>">
+                    <span class="mp-asyncops-kpi__value" data-kpi="<?= $escaper->escapeHtmlAttr($tile['label']) ?>">
+                        <?= $escaper->escapeHtml($tile['value']) ?>
+                    </span>
+                    <span class="mp-asyncops-kpi__label"><?= $escaper->escapeHtml($tile['label']) ?></span>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <div class="mp-asyncops-charts">
+            <div class="mp-asyncops-chart mp-asyncops-chart--wide">
+                <div class="mp-asyncops-chart__head">
+                    <span class="mp-asyncops-chart__title"><?= $escaper->escapeHtml(__('Operations per day')) ?></span>
+                    <select class="admin__control-select mp-asyncops-period">
+                        <?php foreach ($block->getPeriods() as $days => $label) : ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($days) ?>"
+                                <?= $days === $block->getDefaultPeriod() ? 'selected="selected"' : '' ?>>
+                                <?= $escaper->escapeHtml($label) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mp-asyncops-chart__canvas">
+                    <canvas data-chart="timeline"></canvas>
+                </div>
+            </div>
+            <div class="mp-asyncops-chart">
+                <div class="mp-asyncops-chart__head">
+                    <span class="mp-asyncops-chart__title"><?= $escaper->escapeHtml(__('Bulks by status')) ?></span>
+                </div>
+                <div class="mp-asyncops-chart__canvas">
+                    <canvas data-chart="bulkStatus"></canvas>
+                </div>
+            </div>
+            <div class="mp-asyncops-chart">
+                <div class="mp-asyncops-chart__head">
+                    <span class="mp-asyncops-chart__title"><?= $escaper->escapeHtml(__('Operations by status')) ?></span>
+                </div>
+                <div class="mp-asyncops-chart__canvas">
+                    <canvas data-chart="operationStatus"></canvas>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
+</div>

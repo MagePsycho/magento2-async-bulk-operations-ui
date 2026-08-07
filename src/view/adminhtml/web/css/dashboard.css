@@ -1,0 +1,149 @@
+/**
+ * This file is part of the MagePsycho_AsyncOperationsUi package.
+ *
+ * DISCLAIMER
+ *
+ * Do not edit or add to this file if you wish to upgrade this package
+ * to newer versions in the future.
+ *
+ * @author   Raj KB <rajkb@magepsycho.com>
+ * @license  Open Software License (OSL 3.0)
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+.mp-asyncops-dashboard {
+    margin-bottom: 2.5rem;
+}
+
+.mp-asyncops-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.mp-asyncops-kpi {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+    border-top: 3px solid #adadad;
+    border-radius: 2px;
+    flex: 1 1 140px;
+    min-width: 140px;
+    padding: 1.2rem 1.5rem;
+}
+
+.mp-asyncops-kpi--progress {
+    border-top-color: #2196f3;
+}
+
+.mp-asyncops-kpi--failed {
+    border-top-color: #e02b27;
+}
+
+.mp-asyncops-kpi--success {
+    border-top-color: #4caf50;
+}
+
+.mp-asyncops-kpi__value {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.mp-asyncops-kpi__label {
+    color: #666;
+    display: block;
+    font-size: 1.2rem;
+    margin-top: .3rem;
+}
+
+.mp-asyncops-charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.mp-asyncops-chart {
+    background: #fff;
+    border: 1px solid #e3e3e3;
+    border-radius: 2px;
+    flex: 1 1 260px;
+    min-width: 260px;
+    padding: 1.2rem 1.5rem;
+}
+
+.mp-asyncops-chart--wide {
+    flex: 2 1 520px;
+}
+
+.mp-asyncops-chart__head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.mp-asyncops-chart__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.mp-asyncops-chart__canvas {
+    height: 240px;
+    position: relative;
+}
+
+.mp-asyncops-payload-link {
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mp-asyncops-payload__section + .mp-asyncops-payload__section {
+    margin-top: 2rem;
+}
+
+.mp-asyncops-payload__title {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+
+.mp-asyncops-payload .mp-json-key {
+    color: #0f5c9c;
+    font-weight: 600;
+}
+
+.mp-asyncops-payload .mp-json-string {
+    color: #2f7d32;
+}
+
+.mp-asyncops-payload .mp-json-number {
+    color: #a15c00;
+}
+
+.mp-asyncops-payload .mp-json-boolean {
+    color: #b02a37;
+    font-weight: 600;
+}
+
+.mp-asyncops-payload .mp-json-null {
+    color: #6c757d;
+    font-style: italic;
+}
+
+.mp-asyncops-payload pre {
+    background: #f5f5f5;
+    border: 1px solid #e3e3e3;
+    border-radius: 2px;
+    font-family: Menlo, Monaco, Consolas, monospace;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin: 0;
+    max-height: 60vh;
+    overflow: auto;
+    padding: 1.2rem;
+    white-space: pre;
+}
