@@ -23,6 +23,18 @@
             "MagePsycho\\AsyncOperationsUi\\": "src"
         }
     },
+    "archive": {
+        "exclude": [
+            "/docs",
+            "/tests",
+            "/dist",
+            "/.github",
+            "/.php-cs-fixer.dist.php",
+            "/phpstan.neon",
+            "/phpstan.neon.dist",
+            "/phpunit.xml.dist"
+        ]
+    },
     "minimum-stability": "dev",
     "prefer-stable": true
 }

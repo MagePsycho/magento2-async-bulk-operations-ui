@@ -15,7 +15,7 @@
 </div>
 
 ## Overview
-[Magento 2 Async Bulk Operations UI](https://www.magepsycho.com/magento2-async-bulk-operations-ui.html) extension gives you a complete admin view of everything `Magento_AsynchronousOperations` is doing in your store.
+**Magento 2 Async Bulk Operations UI** extension gives you a complete admin view of everything `Magento_AsynchronousOperations` is doing in your store.
 
 Magento Open Source does ship a Bulk Actions grid, but it only shows bulks created by the admin who is logged in, reports a bulk as failed the moment one operation fails, and offers no counts, no progress and no aggregate view. This extension replaces that narrow window with two full grids and a status dashboard — so "did the import finish", "which topic keeps failing" and "what is still queued" are answerable at a glance.
 
