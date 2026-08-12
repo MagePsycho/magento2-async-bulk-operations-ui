@@ -17,6 +17,13 @@
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
+        <!--
+            "Action Logs" of Magento Open Source. Adobe Commerce removes this node and declares
+            Magento_Logging::system_magento_logging instead, so the parent below is swapped at
+            runtime by MagePsycho\AsyncOperationsUi\Plugin\Menu\ParentFallbackPlugin. Naming the
+            Commerce node here is not an option, it does not exist on Open Source and menu building
+            throws OutOfRangeException for an unknown parent id.
+        -->
         <add id="MagePsycho_AsyncOperationsUi::bulk"
              title="Async Bulk Operations"
              translate="title"

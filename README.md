@@ -165,6 +165,12 @@ Not registered handle bulk_listing_data_source
 
 Keep any future data-source registration in the global file.
 
+### The admin menu parent is chosen at runtime
+
+`etc/adminhtml/menu.xml` declares the item under `Magento_AsynchronousOperations::system_magento_logging`, the "Action Logs" node of Magento Open Source. Adobe Commerce removes that node in `Magento_Logging` and declares `Magento_Logging::system_magento_logging` instead, and `Magento\Backend\Model\Menu\Builder::getResult()` skips every child of a removed parent — which is why the item was invisible on Commerce ([#1](https://github.com/MagePsycho/magento2-async-bulk-operations-ui/issues/1)).
+
+The parent cannot be selected in XML: menu.xml is edition-agnostic, and naming the Commerce node there throws `OutOfRangeException` on Open Source, taking down the whole admin menu (`dependsOnModule` does not prevent it — that flag is only read later, by `Menu\Item::isDisabled()`). So `Plugin\Menu\ParentFallbackPlugin` swaps the parent on the merged menu config, on menu-cache miss, when the declared one did not survive the merge.
+
 ### Performance
 
 The bulk grid derives its counts with correlated sub-selects against `magento_operation`, which is indexed on `bulk_uuid`. Fine for the page sizes of an admin grid; on installs with millions of operation rows, prefer filtering the grid before sorting on a derived column.
@@ -194,6 +200,10 @@ vendor/bin/phpcs --standard=Magento2 --extensions=php,phtml \
 `dev/` is excluded from both: it is a standalone CLI script that bootstraps Magento itself, which the Magento2 sniffs and phpstan rightly reject as module code.
 
 ## Changelog
+
+**Version 1.0.1 (2026-08-12)**
+
+* Fixed: the admin menu item was not visible on Adobe Commerce, whose `Magento_Logging` module removes the Open Source "Action Logs" node the item is declared under ([#1](https://github.com/MagePsycho/magento2-async-bulk-operations-ui/issues/1)).
 
 **Version 1.0.0 (2026-08-07)**
 
